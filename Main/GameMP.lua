@@ -175,7 +175,6 @@ function Game:AfterWorldSynchronization(mapName,levelName)
 			numSpecs
         )
         
-
         if Cfg.AllowBunnyhopping then 
             PHYSICS.SetBunnyHopAcceleration(Tweak.MultiPlayerMove.BunnyHopAcceleration)
         else
@@ -209,7 +208,8 @@ function Game:AfterWorldSynchronization(mapName,levelName)
     
 --    if (self.GMode == GModes.DedicatedServer and Cfg.LimitServerFPS) or self.GMode == GModes.MultiplayerServer then
 --        WORLD.SetMaxFPS(Cfg.ServerFPS)
---    end    
+--    end
+    
     self.VooshTick = 0
     Game.WaitForServer = nil        
     Game.Active = true
@@ -305,7 +305,7 @@ Game.VooshTick = 0
 Game.VooshCurWeapon = 0
 Game.LastGameSpyReport = 0
 function Game:OnMultiplayerServerTick(delta)
-        
+    
     if MPCfg.GameState == GameStates.Counting then
         
         if not self._countTimerLast then
@@ -337,7 +337,7 @@ function Game:OnMultiplayerServerTick(delta)
                 self.VooshTick = 0            
                 local w = Game.VooshCurWeapon
                 while w == Game.VooshCurWeapon do
-                    Game.VooshCurWeapon = math.random(1,7)
+                    Game.VooshCurWeapon = math.random(1,5)
                 end                
                 for i,o in self.Players do                
                     if not o._died then
@@ -490,16 +490,9 @@ function Game:OnMultiplayerClientTick(delta)
 end
 --============================================================================
 -- [ENGINE - COMMON]  
-function Game:OnMultiplayerCommonTick(delta)
-
---    if MPCfg.GameMode == "People Can Fly" then
---        Cfg.Aircontrol = 0 
---    elseif MPCfg.GameMode ~= "People Can Fly" then 
---        Cfg.Aircontrol = 1 
---    end
-    
+function Game:OnMultiplayerCommonTick(delta)    
     if MPCfg.GameState ~= GameStates.Playing then return end
-           
+    
     -- time out
     if MPCfg.TimeLimit > 0 and self._TimeLimitOut >= 0 and MPCfg.GameState ~= GameStates.Finished then
         local tm = INP.GetTime()
@@ -572,7 +565,7 @@ Network:RegisterMethod("Game.NewPlayerRequest", NCallOn.Server, NMode.Reliable, 
 -- [NET - SERVER & ALL CLIENTS]  
 function Game:OnNewPlayerInGame(clientID,entity,name,score,kills,deaths,pu_state,playtime,team,state,spectator,t1score,t2score)
     Game:Print("OnNewPlayerInGame: "..clientID)            
-    local player = nil     
+    local player = nil    
 
     if spectator == 0 then
         -- tworze obiekty logiczne tego gracza na serwerze oraz na kliencie, ktory bedzie nim sterowal
@@ -644,11 +637,9 @@ function Game:OnNewPlayerInGame(clientID,entity,name,score,kills,deaths,pu_state
         end
         Game:BrightSkin(entity,true,team)
         
-        if MPGameRules[MPCfg.GameMode].Teams then
-            Game._team1Score = t1score
-            Game._team2Score = t2score  
-        end                
-        MPSTATS.SetTeamsScore(t1score,t2score)       
+        Game._team1Score = t1score
+        Game._team2Score = t2score
+        MPSTATS.SetTeamsScore(t1score,t2score)
     end 
 
     if IsBitFlag(pu_state,2) then RawCallMethod(Templates["Quad.CItem"].TakeFX, entity, 0) end    
@@ -656,7 +647,7 @@ function Game:OnNewPlayerInGame(clientID,entity,name,score,kills,deaths,pu_state
     if IsBitFlag(pu_state,8) then RawCallMethod(Templates["Flag.CItem"].TakeFX, entity, 0) end
     
     Game:GameSpy_UpdatePlayers()
-    Game:CheckWarmUpStatus()   
+    Game:CheckWarmUpStatus()    
 end
 Network:RegisterMethod("Game.OnNewPlayerInGame", NCallOn.ServerAndAllClients, NMode.Reliable, "besiuubfbbbii")
 --============================================================================
@@ -700,16 +691,15 @@ Network:RegisterMethod("Game.SetTimeLimit", NCallOn.ServerAndAllClients, NMode.R
 --============================================================================
 -- [NET - SERVER & ALL CLIENTS]  
 function Game:OnPlayerLeaveGame(clientID)
-    Game:Print("OnPlayerLeaveGame: "..clientID)       
-
+    Game:Print("OnPlayerLeaveGame: "..clientID)            
     
     -- kasuje rozlaczonego gracza na serwerze i na wlasciwym kliencie
-    for i,o in Game.Players do                
+    for i,o in Game.Players do
         if o.ClientID == clientID then
             if Game:IsServer() then ENTITY.Release(o._Entity) end
             GObjects:ToKill(o)
             table.remove(Game.Players,i)
-            if o == Player then Player = nil end            
+            if o == Player then Player = nil end
             if o == Game._spectatorRecordingPlayer then Game._spectatorRecordingPlayer = nil end
             break
         end
@@ -721,7 +711,6 @@ function Game:OnPlayerLeaveGame(clientID)
     
     local txt = string.gsub(TXT.Multiplayer.PlayerLeft, "$PLAYER", ps.Name)
     CONSOLE.AddMessage(txt)
-    
        
     -- usuwam procesy zwiazane z tym graczem
     local pcs = GObjects:GetElementsWithFieldValue("_Class","CProcess*")
@@ -809,9 +798,7 @@ function Game:PlayerRespawnRequest(clientID)
             weapon = Cfg.StartupWeapon
         end
         if MPCfg.GameMode == "Voosh" then weapon = Game.VooshCurWeapon end         
-        if MPCfg.GameMode == "People Can Fly" then 
-            weapon = 4             
-        end         
+        if MPCfg.GameMode == "People Can Fly" then weapon = 4 end         
         Game.PlayerRespawnConfirmation(clientID,player._Entity,ENTITY.GetOrientation(player._Entity),weapon)                
         
         -- telefrag ?
@@ -923,7 +910,6 @@ function Game:CheckWarmUpStatus()
     local reds = 0
     local blues = 0
     local punready = 0
-    local pready = 0
     local pbreak = 0
     for i,o in Game.PlayerStats do
         if o.Spectator == 0 then        
@@ -931,8 +917,6 @@ function Game:CheckWarmUpStatus()
                 if o.State == 0 then  punready = punready + 1 end
                 if o.State == 2 then  pbreak = pbreak + 1 end                                
             end
-            
-            
             if o.Team == 1 then reds = reds + 1 end
             if o.Team == 0 then blues = blues + 1 end
         end
@@ -954,15 +938,14 @@ function Game:CheckWarmUpStatus()
     end        
     
     -- BREAK WHEN COUNTING
-    -- if MPCfg.GameMode == "Duel" and MPCfg.GameState == GameStates.Counting and (pbreak > 0 or punready > 0) then
+    -- if MPCfg.GameState == GameStates.Counting and (pbreak > 0 or punready > 0) then
     --    MPCfg.GameState = GameStates.WarmUp
     -- end
     
     -- BREAK WHEN PLAYING
     if Game:IsServer() then 
-        if MPCfg.GameState == GameStates.Playing and MPCfg.GameMode == "Duel" and n ~= 2 then StringToDo = "Game.EndOfMatch()" end
         if MPCfg.GameState == GameStates.Playing and 
-           (pbreak >= n/2 or (MPGameRules[Cfg.GameMode].Teams and Cfg.StopMatchOnTeamQuit and (blues==0 or reds==0))) 
+           (pbreak >= n/2 or (MPGameRules[Cfg.GameMode].Teams and Cfg.StopMatchOnTeamQuit and (blues==0 or reds==0)))
         then            
             StringToDo = "Game.EndOfMatch()"
         end
@@ -1508,7 +1491,7 @@ function Game:SetConfiguration(brightskins,gamemode,fraglimit,capturelimit, lmsl
     MPCfg.GameMode = gamemode
     MPCfg.CaptureLimit = capturelimit
     MPCfg.LMSLives = lmslives
-    MPCfg.ClientConsoleLockdown = lockconsole    
+    MPCfg.ClientConsoleLockdown = lockconsole
     
     MPSTATS.SetFragLimit(MPCfg.FragLimit)
     MPSTATS.SetCaptureLimit(MPCfg.CaptureLimit)
@@ -1587,7 +1570,7 @@ function Game_BackupServerSettings()
 	MPCfgBackup.MaxSpectators = Cfg.MaxSpectators
 	MPCfgBackup.FragLimit = Cfg.FragLimit
 	MPCfgBackup.TimeLimit = Cfg.TimeLimit
-	MPCfgBackup.CaptureLimit = Cfg.CaptureLimit	
+	MPCfgBackup.CaptureLimit = Cfg.CaptureLimit
 	MPCfgBackup.LMSLives = Cfg.LMSLives
 	MPCfgBackup.GameMode = Cfg.GameMode
 	MPCfgBackup.Powerups = Cfg.Powerups
@@ -1605,7 +1588,7 @@ end
 function Game_RestoreServerSettings()
 	Console:Cmd_FRAGLIMIT( MPCfgBackup.FragLimit )
 	Console:Cmd_TIMELIMIT( MPCfgBackup.TimeLimit )
-	Console:Cmd_CAPTURELIMIT( MPCfgBackup.CaptureLimit )	
+	Console:Cmd_CAPTURELIMIT( MPCfgBackup.CaptureLimit )
 	Console:Cmd_MAXPLAYERS( MPCfgBackup.MaxPlayers )
 	Console:Cmd_MAXSPECTATORS( MPCfgBackup.MaxSpectators )
 	Console:Cmd_POWERUPS( MPCfgBackup.Powerups )

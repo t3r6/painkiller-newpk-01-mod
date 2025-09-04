@@ -4,7 +4,7 @@ o.takeDistance = 1.8
 o.Scale = 0.7
 o.DisabledInVoosh = true
 o.RespawnTime = 15
-o.AmmoAdd = 6
+o.AmmoAdd = 10
 o.s_SubClass ={}
 --============================================================================
 function o:OnInitTemplate()

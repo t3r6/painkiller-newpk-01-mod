@@ -2,11 +2,9 @@ CfgFile = "config.ini"
 --============================================================================
 -- Configuration
 --============================================================================
-Cfg = {
-
-    Bind_F1 = "vote yes",
-    Bind_F2 = "vote no",
-    AllowBrightskins = true,     
+Cfg = 
+{
+    AllowBrightskins = true,
     AllowBunnyhopping = true,
     AllowForwardRJ = true,
     AmbientSounds = true,
@@ -51,7 +49,6 @@ Cfg = {
     HUDSize = 1,
     HUDTransparency = 25,
     InvertMouse = false,
-    ItemRespawnFix = true,
     KeyAlternativeAlternativeFire = "Right Ctrl",
     KeyAlternativeBulletTime = "Return",
     KeyAlternativeFire = "None",
@@ -118,8 +115,6 @@ Cfg = {
     KeyPrimarySayToTeam = "None",
     KeyPrimaryScoreboard = "Tab",
     KeyPrimaryScreenshot = "F12",
-    KeyVoteYes = "F1",
-    KeyVoteNo = "F2",
     KeyPrimarySelectBestWeapon1 = "None",
     KeyPrimarySelectBestWeapon2 = "None",
     KeyPrimaryStrafeLeft = "A",
@@ -164,13 +159,13 @@ Cfg = {
     Resolution = "1024X768",
     ReverseStereo = false,
     ServerMaps = {},
-    ServerMapsFFA = {"DM_Illuminati","DM_Cursed","DM_New_Sacred","DM_Factory","DM_Trainstation","DM_Fallen1"},
-    ServerMapsTDM = {"DM_Mine","DM_New_Sacred","DM_Trainstation","DM_Cursed"},
-    ServerMapsTLB = {"DM_Illuminati","DM_Cursed","DM_Fallen1","DM_New_Sacred"},
-    ServerMapsPCF = {"DMPCF_Mandra2","DMPCF_Tower","DMPCF_Warehouse"},
-    ServerMapsVSH = {"DM_New_Psycho","DM_Fallen2","DM_New_Sacred","DM_Illuminati"},
+    ServerMapsFFA = {"DM_Illuminati","DM_Cursed","DM_Sacred","DM_Factory","DM_Trainstation","DM_Fallen1"},
+    ServerMapsTDM = {"DM_Mine","DM_Sacred","DM_Trainstation","DM_Cursed"},
+    ServerMapsTLB = {"DM_Illuminati","DM_Cursed","DM_Fallen1","DM_Sacred"},
+    ServerMapsPCF = {"DMPCF_Tower","DMPCF_Warehouse"},
+    ServerMapsVSH = {"DM_Psycho","DM_Fallen2","DM_Sacred","DM_Illuminati"},
     ServerMapsCTF = {"CTF_Forbidden","CTF_Chaos","CTF_Trainstation"},
-    ServerMapsDUE = {"DM_New_Sacred","DM_New_Psycho","DM_New_Absinthe","DM_Unseen","DM_Fallen2"},
+    ServerMapsDUE = {"DM_Sacred","DM_Psycho","DM_Fragenstein","DM_Unseen","DM_Fallen2"},
     ServerMapsLMS = {"DM_Factory","DM_Trainstation","DM_Cursed","DM_Illuminati"},
     ServerName = "Painkiller",
     ServerPassword = "",
@@ -212,7 +207,6 @@ Cfg = {
     UserAllowBrightskins = true,
     UserAllowForwardRJ = true,
     UserReloadMap = true,
-    UserRestartMap = true,
     UserGameMode = true,
     UserMapChange = true,
     UserTimeLimit = true,
@@ -253,63 +247,6 @@ Cfg = {
     PKTVFps = 20,
     PKTVDelay = 30000, --ms
     PKTVPassword = "",
-    
-NewPKHud = true,
-
-HUD_AmmoList_Erasures = true,
-HUD_AmmoList_Color_B = 100,
-HUD_AmmoList_Color_G = 160,
-HUD_AmmoList_Color_R = 255,
-HUD_AmmoList_Digits_Calibrate_X = 0,
-HUD_AmmoList_Digits_Calibrate_Y = 0,
-HUD_AmmoList_Digits_ColorRed_B = 255,
-HUD_AmmoList_Digits_ColorRed_G = 255,
-HUD_AmmoList_Digits_ColorRed_R = 255,
-HUD_AmmoList_Digits_Color_B = 255,
-HUD_AmmoList_Digits_Color_G = 255,
-HUD_AmmoList_Digits_Color_R = 255,
-HUD_AmmoList_Digits_Transp = 255,
-HUD_AmmoList_Icons_Scale = 0.9,
-HUD_AmmoList_Icons_Transp = 255,
-HUD_AmmoList_Pos = 1,
-HUD_AmmoList_Pos_X = 0,
-HUD_AmmoList_Pos_Y = 200,
-HUD_AmmoList_Scale = 0.9,
-HUD_AmmoList_Show = true,
-HUD_Ammo_Show = false,
-
-HUD_Scores_Show = true,
-HUD_Scores_Team1_Color_B = 97,
-HUD_Scores_Team1_Color_G = 161,
-HUD_Scores_Team1_Color_R = 230,
-HUD_Scores_Team1_Font_Size = 32,
-HUD_Scores_Team1_Icon_Pos_X = 725,
-HUD_Scores_Team1_Icon_Pos_Y = 690,
-HUD_Scores_Team1_Icon_Scale = 1,
-HUD_Scores_Team1_Name = "Team 1:",
-HUD_Scores_Team1_Pos_X = 725,
-HUD_Scores_Team1_Pos_Y = 690,
-HUD_Scores_Team2_Color_B = 97,
-HUD_Scores_Team2_Color_G = 161,
-HUD_Scores_Team2_Color_R = 230,
-HUD_Scores_Team2_Font_Size = 32,
-HUD_Scores_Team2_Icon_Pos_X = 725,
-HUD_Scores_Team2_Icon_Pos_Y = 720,
-HUD_Scores_Team2_Icon_Scale = 1,
-HUD_Scores_Team2_Name = "Team 2:",
-HUD_Scores_Team2_Pos_X = 725,
-HUD_Scores_Team2_Pos_Y = 720,
-
-HUD_CurrentWeapon_Icon_Pos_Modif_X = 500,
-HUD_CurrentWeapon_Icon_Pos_Modif_Y = 660,
-HUD_CurrentWeapon_Icon = true,
-
-ShowTimer = true,
-ShowTimerCountUp = true,
-
-HUD_Timer_Pos_X = 2,
-HUD_Timer_Pos_Y = 50,
-
 --    MBStats = {0,0,0,0,0,12495}, -- (fury,endurance,double haste,blessing,forgiveness)
 
 	-- Admin info (for ASE)

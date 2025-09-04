@@ -48,7 +48,7 @@ o.s_MPSubClass = {
      FireRadius = 4.0,
      PelletDamage = 4,
     -- freezer
-     IceBulletSpeed = 75,
+     IceBulletSpeed = 50,
     -- odrzucanie od pociskow:
      -- monsters, players
      EnemyThrowBack = 170,

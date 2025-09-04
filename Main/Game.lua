@@ -123,7 +123,7 @@ Game =
 	
 	-- TDM
 	_team1Score = 0,
-	_team2Score = 0,	
+	_team2Score = 0,
     _lastCamPos = Vector:New(0,0,0),
 	
 	SwitchFire = { false, false, false, false, false },

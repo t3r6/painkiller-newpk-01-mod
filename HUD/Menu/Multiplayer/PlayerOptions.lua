@@ -43,7 +43,7 @@ PlayerOptions =
 			y	 = 160,
 			action = "",
 		},
-	
+		
 		ConnectionSpeed =
 		{
 			type = MenuItemTypes.TextButtonEx,

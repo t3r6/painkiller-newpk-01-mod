@@ -168,15 +168,8 @@ function Console:Cmd_RELOADMAP()
 	end
 end
 --=======================================================================
---function Console:Cmd_RESTARTMAP()
---	if Game.GMode == GModes.SingleGame then return end
---	if not Game:IsServer() then return end
---      if MPCfg.GameMode ~= "Voosh" and MPCfg.GameMode ~= "The Light Bearer" and MPCfg.GameMode ~= "Free For All" then MPCfg.GameState = --MPGameRules[Cfg.GameMode].StartState else CONSOLE.AddMessage('Doesnt work in FFA, TLB and Voosh mode') end
---
---end
---=======================================================================
 function Console:Cmd_TEAM(nr)
-        
+    
     if(nr=="b" or nr=="blue" or nr=="Blue") then
         nr = 1
     end
@@ -243,12 +236,12 @@ end
 --=======================================================================
 function Console:Cmd_READY()
 	if Game.GMode == GModes.SingleGame then return end
-    if MPCfg.Gamestate == GameStates.Warmup then Game.SetStateRequest(NET.GetClientID(),1) end
+    Game.SetStateRequest(NET.GetClientID(),1)
 end
 --=======================================================================
 function Console:Cmd_NOTREADY()
 	if Game.GMode == GModes.SingleGame then return end
-    if MPCfg.Gamestate == GameStates.Warmup then Game.SetStateRequest(NET.GetClientID(),0) end
+    Game.SetStateRequest(NET.GetClientID(),0)
 end
 --=======================================================================
 function Console:Cmd_BREAK()
@@ -479,73 +472,6 @@ function Console:Cmd_POWERUPS(enable)
 	end
 end
 --=======================================================================
-function Console:Cmd_HUD_AMMOLIST_POS(enable)
-
-	enable = tonumber(enable)
-    if enable == nil then
-        CONSOLE.AddMessage("HUD_AmmoList_Pos 1/2  (moves ammo list to left/right)")
-    end
-    if enable == 1 then
-		Cfg.HUD_AmmoList_Pos = 1
-    elseif enable == 2 then
-		Cfg.HUD_AmmoList_Pos = 2		
-	end
-end
---=======================================================================
-function Console:Cmd_HUD_AMMOLIST_SHOW(enable)
-
-	enable = tonumber(enable)
-    if enable == nil then
-        CONSOLE.AddMessage("HUD_AmmoList_Show 0/1  (disables/enables ammo list)")
-    end
-    if enable == 1 then
-		Cfg.HUD_AmmoList_Show = true
-    elseif enable == 0 then
-		Cfg.HUD_AmmoList_Show = false		
-	end
-end
---=======================================================================
-function Console:Cmd_HUD_SCORES_SHOW(enable)
-
-	enable = tonumber(enable)
-    if enable == nil then
-        CONSOLE.AddMessage("HUD_SCORES_Show 0/1  (disables/enables scores box)")
-    end
-    if enable == 1 then
-		Cfg.HUD_Scores_Show = true
-    elseif enable == 0 then
-		Cfg.HUD_Scores_Show = false		
-	end
-end
---=======================================================================
-function Console:Cmd_HUD_CURRENTWEAPON_ICON(enable)
-
-	enable = tonumber(enable)
-    if enable == nil then
-        CONSOLE.AddMessage("HUD_CurrentWeapon_Icon 0/1  (disables/enables current weapon icons)")
-    end
-    if enable == 1 then
-		Cfg.HUD_CurrentWeapon_Icon = true
-    elseif enable == 0 then
-		Cfg.HUD_CurrentWeapon_Icon = false		
-	end
-end
---=======================================================================
-function Console:Cmd_HUD_TIMER_POS_X(enable)
-
-	enable = tonumber(enable)
-    if enable == nil then
-        CONSOLE.AddMessage("HUD_Timer_Pos_X 1/2/3  (moves timer to left/center/right)")
-    end
-    if enable == 1 then
-		Cfg.HUD_Timer_Pos_X = 1
-    elseif enable == 2 then
-		Cfg.HUD_Timer_Pos_X = 2
-    elseif enable == 3 then
-		Cfg.HUD_Timer_Pos_X = 3		
-	end
-end
---=======================================================================
 function Console:Cmd_WEAPONSSTAY(enable)
 	if Game.GMode == GModes.SingleGame then return end
 	if not Game:IsServer() then return end
@@ -563,74 +489,9 @@ function Console:Cmd_WEAPONSSTAY(enable)
 	end
 end
 --=======================================================================
-function Console:Cmd_BRIGHTSKINENEMY(color)		
-	
-    if color == nil then
-        CONSOLE.AddMessage("BrightskinEnemy available colors: Red, White, Blue, Green, Magenta, Cyan, Yellow, Black")
-    end
-    if color == "red" or color == "Red" then
-		Cfg.BrightskinEnemy = "Red"
-		CONSOLE.AddMessage("Enemy brightskin color: Red")
-    elseif color == "Blue" or color == "blue" then
-		Cfg.BrightskinEnemy = "Blue"
-		CONSOLE.AddMessage("Enemy brightskin color: Blue")
-    elseif color == "White" or color == "white" then
-		Cfg.BrightskinEnemy = "White"
-		CONSOLE.AddMessage("Enemy brightskin color: White")
-    elseif color == "Green" or color == "green" then
-		Cfg.BrightskinEnemy = "Green"
-		CONSOLE.AddMessage("Enemy brightskin color: Green")
-    elseif color == "Magenta" or color == "magenta" then
-		Cfg.BrightskinEnemy = "Magenta"
-		CONSOLE.AddMessage("Enemy brightskin color: Magenta")
-    elseif color == "Cyan" or color == "cyan" then
-		Cfg.BrightskinEnemy = "Cyan"
-		CONSOLE.AddMessage("Enemy brightskin color: Cyan")
-    elseif color == "Yellow" or color == "yellow" then
-		Cfg.BrightskinEnemy = "Yellow"
-		CONSOLE.AddMessage("Enemy brightskin color: Yellow")
-    elseif color == "Black" or color == "black" then
-		Cfg.BrightskinEnemy = "Black"
-		CONSOLE.AddMessage("Enemy brightskin color: Black")
-	end
-end
---=======================================================================
-function Console:Cmd_BRIGHTSKINTEAM(color)		
-	
-    if color == nil then
-        CONSOLE.AddMessage("BrightskinTeam available colors: Red, White, Blue, Green, Magenta, Cyan, Yellow, Black")
-    end
-    if color == "red" or color == "Red" then
-		Cfg.BrightskinTeam = "Red"
-		CONSOLE.AddMessage("Team brightskin color: Red")
-    elseif color == "Blue" or color == "blue" then
-		Cfg.BrightskinTeam = "Blue"
-		CONSOLE.AddMessage("Team brightskin color: Blue")
-    elseif color == "White" or color == "white" then
-		Cfg.BrightskinTeam = "White"
-		CONSOLE.AddMessage("Team brightskin color: White")
-    elseif color == "Green" or color == "green" then
-		Cfg.BrightskinTeam = "Green"
-		CONSOLE.AddMessage("Team brightskin color: Green")
-    elseif color == "Magenta" or color == "magenta" then
-		Cfg.BrightskinTeam = "Magenta"
-		CONSOLE.AddMessage("Team brightskin color: Magenta")
-    elseif color == "Cyan" or color == "cyan" then
-		Cfg.BrightskinTeam = "Cyan"
-		CONSOLE.AddMessage("Team brightskin color: Cyan")
-    elseif color == "Yellow" or color == "yellow" then
-		Cfg.BrightskinTeam = "Yellow"
-		CONSOLE.AddMessage("Team brightskin color: Yellow")
-    elseif color == "Black" or color == "black" then
-		Cfg.BrightskinTeam = "Black"
-		CONSOLE.AddMessage("Team brightskin color: Black")
-	end
-end
---=======================================================================
 function Console:Cmd_TEAMDAMAGE(enable)
 	if Game.GMode == GModes.SingleGame then return end
 	if not Game:IsServer() then return end
-        if MPCfg.GameMode == "The Light Bearer" then return end
 
 	enable = tonumber(enable)
     if enable == nil then
@@ -738,7 +599,7 @@ function Console:Cmd_GAMEMODE(mode)
 	if mode == "ffa" then
 		if Cfg.GameMode == "Free For All" then return end
 		Cfg.GameMode = "Free For All"
-		newMap = "DM_New_Sacred"
+		newMap = "DM_Sacred"
 		mapsTable = Cfg.ServerMapsFFA
 	elseif mode == "tdm" then
 		if Cfg.GameMode == "Team Deathmatch" then return end
@@ -753,7 +614,7 @@ function Console:Cmd_GAMEMODE(mode)
 	elseif mode == "tlb" then
 		if Cfg.GameMode == "The Light Bearer" then return end
 		Cfg.GameMode = "The Light Bearer"
-		newMap = "DM_New_Sacred"
+		newMap = "DM_Sacred"
 		mapsTable = Cfg.ServerMapsTLB
 	elseif mode == "ctf" then
 		if Cfg.GameMode == "Capture The Flag" then return end
@@ -762,13 +623,13 @@ function Console:Cmd_GAMEMODE(mode)
 		mapsTable = Cfg.ServerMapsCTF
 	elseif mode == "pcf" then
 		if Cfg.GameMode == "People Can Fly" then return end
-		Cfg.GameMode = "People Can Fly"                
-		newMap = "DMPCF_Mandra2"
+		Cfg.GameMode = "People Can Fly"
+		newMap = "DMPCF_Tower"
 		mapsTable = Cfg.ServerMapsPCF
 	elseif mode == "duel" then
 		if Cfg.GameMode == "Duel" then return end
 		Cfg.GameMode = "Duel"
-		newMap = "DM_New_Sacred"
+		newMap = "DM_Sacred"
 		mapsTable = Cfg.ServerMapsDUE
 	elseif mode == "lms" then
 		if Cfg.GameMode == "Last Man Standing" then return end
@@ -851,7 +712,7 @@ function Console:CheckVotingParams(cmd,params)
 			CONSOLE.AddMessage( "Wrong params for "..cmd )
 			return false
 		end
-	elseif cmd == "powerupdrop" or cmd == "powerups" or cmd == "HUD_AmmoList_Show" or cmd == "weaponsstay" or cmd == "teamdamage"
+	elseif cmd == "powerupdrop" or cmd == "powerups" or cmd == "weaponsstay" or cmd == "teamdamage"
 		or cmd == "allowbunnyhopping" or cmd == "allowbrightskins" or cmd == "allowforwardrj" then
 		local val = tonumber(params)
 		if val ~= 0 and val ~= 1 then
@@ -860,8 +721,6 @@ function Console:CheckVotingParams(cmd,params)
 		end
 		return true
 	elseif cmd == "reloadmap" then
-		return true	
-	elseif cmd == "restartmap" then
 		return true
 	end
 

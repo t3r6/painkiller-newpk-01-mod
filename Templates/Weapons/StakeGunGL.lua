@@ -62,7 +62,7 @@ end
 --============================================================================
 function StakeGunGL:Fire(prevstate) -- Stake
     local s = self:GetSubClass()
-    if self.ObjOwner.Ammo.Stakes < 11 and self.ObjOwner.Ammo.Stakes > 0 then       
+    if self.ObjOwner.Ammo.Stakes > 0 then       
         
         -- create rocket object
         local obj = GObjects:Add(TempObjName(),CloneTemplate("Stake.CItem"))        
@@ -75,11 +75,11 @@ function StakeGunGL:Fire(prevstate) -- Stake
         obj.Rot:FromNormalZ(fv.X,fv.Y,fv.Z)     
         obj.ObjOwner = self.ObjOwner
         obj:Apply()
-        obj.Damage = 100
+        obj.Damage = s.StakeDamage
         if self.ObjOwner.HasQuad then            
             obj.Damage = math.floor(obj.Damage * 4)
         end
-        obj.BurningDamage = 100
+        obj.BurningDamage = s.BurningStakeDamage
         if self.ObjOwner.HasQuad then            
             obj.BurningDamage = math.floor(obj.BurningDamage * 4)
         end
@@ -87,7 +87,7 @@ function StakeGunGL:Fire(prevstate) -- Stake
         if self.ObjOwner.HasWeaponModifier then
             obj.BurnAfterTime = 0.05
         else
-            obj.BurnAfterTime = 9.02
+            obj.BurnAfterTime = s.BurnStakeAfterTime
         end
         obj.EnemyThrowBack = s.EnemyThrowBack
         obj.EnemyThrowUp   = s.EnemyThrowUp
@@ -101,52 +101,10 @@ function StakeGunGL:Fire(prevstate) -- Stake
         PlayLogicSound("FIRE",self.ObjOwner.Pos.X,self.ObjOwner.Pos.Y,self.ObjOwner.Pos.Z,12,24,self.ObjOwner)   
         self.FireSFX(self.ObjOwner._Entity)
         return obj
-    end
-
-    if self.ObjOwner.Ammo.Stakes > 10 then       
-        
-        -- create rocket object
-        local obj = GObjects:Add(TempObjName(),CloneTemplate("Stake.CItem"))        
-        local x,y,z = ENTITY.PO_GetPawnHeadPos(self.ObjOwner._Entity)                
-        local fv = self.ObjOwner.ForwardVector
-        y = y - 0.2
-        
-        obj._lastTraceStartPoint =  Vector:New(x,y,z)
-        obj.Pos:Set(x+fv.X*1,y+fv.Y*1,z+fv.Z*1)
-        obj.Rot:FromNormalZ(fv.X,fv.Y,fv.Z)     
-        obj.ObjOwner = self.ObjOwner
-        obj:Apply()
-        obj.Damage = 165
-        if self.ObjOwner.HasQuad then            
-            obj.Damage = math.floor(obj.Damage * 4)
-        end
-        obj.BurningDamage = 165
-        if self.ObjOwner.HasQuad then            
-            obj.BurningDamage = math.floor(obj.BurningDamage * 4)
-        end
-
-        if self.ObjOwner.HasWeaponModifier then
-            obj.BurnAfterTime = 0.01
-        else
-            obj.BurnAfterTime = 0.01
-        end
-        obj.EnemyThrowBack = s.EnemyThrowBack
-        obj.EnemyThrowUp   = s.EnemyThrowUp
-
-        local speed = s.StakeSpeed
-        if self.ObjOwner.HasWeaponModifier then speed = speed * 1.6 end
-        
-        ENTITY.SetVelocity(obj._Entity,fv.X*speed,fv.Y*speed,fv.Z*speed)
-        ENTITY.PO_EnableGravity(obj._Entity,false)
-        
-        PlayLogicSound("FIRE",self.ObjOwner.Pos.X,self.ObjOwner.Pos.Y,self.ObjOwner.Pos.Z,12,24,self.ObjOwner)   
-        self.FireSFX(self.ObjOwner._Entity)
-        return obj
-    elseif self.ObjOwner.Ammo.Stakes <= 0 then 
+    else
         self.OutOfAmmoFX(self.ObjOwner._Entity,1)
         self.ShotTimeOut = s.AltFireTimeout
     end
-
 end
 --============================================================================
 function StakeGunGL:OnFinishFire(oldstate)

@@ -16,7 +16,28 @@ MainMenu =
 
 	items		=
 	{
-
+		SignAPact =
+		{
+			text = TXT.Menu.SignAPact,
+			desc = TXT.MenuDesc.SignAPact,
+			x	 = -1,
+			y	 = 210,
+			action = "if not IsPKInstalled() then PainMenu:SignAPactBooHOnly(1,true) elseif not IsBooHInstalled() then PainMenu:SignAPactPKOnly(1,false) else PainMenu:ActivateScreen(GameMenu) end",
+--			action = "PMENU:SwitchToMap()",
+			sndLightOn = "menu/menu/option-light-on_main",
+--			disabled = 1,
+		},
+		
+		LoadGame =
+		{
+			text = TXT.Menu.LoadGame,
+			desc = TXT.MenuDesc.LoadGame,
+			x	 = -1,
+			y	 = 290,
+			action = "PainMenu:ActivateScreen(LoadSaveMenu)",
+--			disabled = 1,
+			sndLightOn = "menu/menu/option-light-on_main2",
+		},
 
 		Multiplayer =
 		{

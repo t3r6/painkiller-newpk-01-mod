@@ -194,7 +194,7 @@ end
 --============================================================================
 function DriverElectro:ComboCheck()
 
-    if self._ActionState ~= "AltFire" then return end
+    if self._ActionState ~= "AltFire" or Game.GMode ~= GModes.SingleGame then return end
 
     local s = self:GetSubClass()
     if ENTITY.PO_IsActionState(self.ObjOwner._Entity,Actions.Fire) then
@@ -452,7 +452,7 @@ function DriverElectro:HitTest()
             if prevLockedEntity ~= self._lockedEntity then
                 self._damage = damage
             else
-                self._damage = self._damage 
+                self._damage = self._damage + 2
             end
             damage = self._damage
             if damage > 255 then damage = 255 end

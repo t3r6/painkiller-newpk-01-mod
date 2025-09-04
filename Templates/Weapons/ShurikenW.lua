@@ -100,7 +100,8 @@ function ShurikenW:OnCollision(x,y,z,nx,ny,nz,e,he)
     local vx,vy,vz,l  = ENTITY.GetVelocity(self._Entity)
     local dx,dy,dz  = vx/l, vy/l, vz/l
     
-    if self.ObjOwner.HasWeaponModifier then    
+    
+    if not self.ObjOwner.HasWeaponModifier then    
         GObjects:ToKill(self,true)
         ENTITY.SetTimeToDie(self._Entity,3)        
         if Game.GMode ~= GModes.SingleGame and etype == 2 then
@@ -111,11 +112,7 @@ function ShurikenW:OnCollision(x,y,z,nx,ny,nz,e,he)
         self._ExplodeTimer = 1
     else
         self._binded = true
-        self._ExplodeTimer = 0.1
     end
-
-
-
     
     ENTITY.PO_Remove(self._Entity)
     

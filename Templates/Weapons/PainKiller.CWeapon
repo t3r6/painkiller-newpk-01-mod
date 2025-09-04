@@ -48,7 +48,7 @@ PainKiller.s_MPSubClass = {
     PainHeadBackImpulse  = -1200, -- impuls przyciagania przedmiotow
     PainHeadMonstersBackVelocity  = -10, -- predkosc przyciagania monsterow
     -- KOSIARA
-    PainKnifeDamage   = 10,    -- obrazenia zadawane sa 30 * na sec    
+    PainKnifeDamage   = 5,    -- obrazenia zadawane sa 30 * na sec    
     PainKnifeImpulse  = 700,  -- sila odpychania od smigla
     PainKnifeRange    = 1.8,  -- odleglosc od gracza w jakiej zadaje obrazenia
     -- PROMIEN

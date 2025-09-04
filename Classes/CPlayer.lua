@@ -17,8 +17,6 @@ CPlayer =
     ArmorType = 0,
     ArmorRescueFactor = 0,
     ArmorFound = 0,
-    myscore = 0,
-    notmyscore = 0,
     FrozenArmor = false,
     WalkBobSpeed = 10,
     QuadedEnemies = 0, -- for MP
@@ -132,7 +130,7 @@ CPlayer =
                 Electro      = 0,
             },            
             [6] = {
-                Rifle        = 100,
+                Rifle        = 25,
                 FlameThrower = 0,
             },
             [7] = {
@@ -412,14 +410,14 @@ end
 --============================================================================
 -- [ CLIENT ] --
 function CPlayer:ClientTick(delta)
-  
-    Player.myscore = Game.PlayerStats[self.ClientID].Score          
+   
     --Game:Print("ENTITY.PO_GetCollisionGroup: "..ENTITY.PO_GetCollisionGroup(self._Entity))
     --Game:Print("MDL.GetRagdollCollisionGroup: "..MDL.GetRagdollCollisionGroup(self._Entity))
 
     if self._died or not self._Entity then 
         return 
-    end 
+    end
+
 
     local ax,ay,az = CAM.GetAngRad()
     ax = math.mod(math.pi*2 + math.mod(ax,math.pi*2),math.pi*2) -- (0 - 2PI)
@@ -432,7 +430,7 @@ function CPlayer:ClientTick(delta)
         CPlayer:SetupAction(self.ClientID,0,ax,ay)
         return
     end
-   
+    
     self:Synchronize()
         
     -- update timeout'ow
@@ -611,7 +609,7 @@ function CPlayer:ServerTick(delta)
     end
 
     if MPCfg.GameMode == "People Can Fly" then 
-        self.Ammo.MiniGun      = 999
+        self.Ammo.MiniGun      = 0
         self.Ammo.Grenades     = 999
     end
            
@@ -968,7 +966,7 @@ function CPlayer:ClientRender(delta)
     end
 
     if MPCfg.GameMode == "People Can Fly" then 
-        self.Ammo.MiniGun      = 999
+        self.Ammo.MiniGun      = 0
         self.Ammo.Grenades     = 999
     end
     
@@ -1128,10 +1126,11 @@ function CPlayer:OnDamage(damage,killer,attack_type,x,y,z,nx,ny,nz)
     end
             
     if not self._died then
-        if killer and killer.HasQuad and MPCfg.GameMode == "The Light Bearer" then             
-           damage = damage * 0.5 
-            
-        end
+        --if killer and killer.HasQuad then 
+            --MsgBox("damage = ".. damage)
+        --   damage = damage * 4 
+            --MsgBox("quad damage = ".. damage)
+        --end
 		if self == killer then            
             if MPCfg.GameMode == "People Can Fly" then 
                 self._score = nil
@@ -1223,7 +1222,7 @@ function CPlayer:OnDamage(damage,killer,attack_type,x,y,z,nx,ny,nz)
 				score = 0
 			end            
             
-            CPlayer:Common_UpdateStats(true,self.ClientID,kID,attack_type,score)            
+            CPlayer:Common_UpdateStats(true,self.ClientID,kID,attack_type,score)
 
             if Game.GMode ~= GModes.SingleGame then                
                 ENTITY.PO_Enable(self._Entity,false)    
@@ -1401,11 +1400,10 @@ function CPlayer:ResetStatus(weapon)
     elseif MPCfg.GameMode == "People Can Fly" then    
         self.Ammo = Clone(CPlayer.s_SubClass.Ammo)
         self.EnabledWeapons = {nil,nil,nil,"MiniGunRL",nil}    
-        local a = Templates["ArmorWeak.CItem"]
+        local a = Templates["ArmorStrong.CItem"]
         self.Armor             = a.ArmorAdd
         self.ArmorType         = a.ArmorType
         self.ArmorRescueFactor = a.RescueFactor
-        self.Health = 125
     else
         self.EnabledWeapons = {"PainKiller"}
         self:AddWeapon(1)
@@ -1470,7 +1468,14 @@ function CPlayer:InDeathZone(x,y,z,zone)
     --CONSOLE.AddMessage("player in death zone") 
 end
 --============================================================================
-function CPlayer:CheckTeleFrag(x,y,z)
+function CPlayer:CheckTeleFrag(x,y,z)    
+    if not x then x,y,z = ENTITY.GetPosition(self._Entity) end
+    for i,o in Game.Players do                        
+        local px,py,pz = ENTITY.GetPosition(o._Entity)
+        if ENTITY.PO_IsEnabled(o._Entity)and self ~= o and Dist3D(x,y,z,px,py,pz) < 1.8 then 
+            o:OnDamage(o.Health*3,self,AttackTypes.TeleFrag)
+        end
+    end 
 end
 --============================================================================
 function CPlayer:EditTick(delta)
@@ -1603,8 +1608,7 @@ function CPlayer:OnHitGround(speed)
         end     
         d = d * self.collisionDamageModif
         Game:Print("Hit Ground - Speed: "..-speed..", Damage: "..d)        
-        if d > 38 then return end
-        if d <= 38 then self:OnDamage(d,nil,AttackTypes.HitGround) end  
+        self:OnDamage(d,nil,AttackTypes.HitGround)
     else
         local minspd = -12
         if Game.GMode == GModes.SingleGame then minspd = -8 end        
@@ -1730,8 +1734,6 @@ Network:RegisterMethod("CPlayer.AddHealth", NCallOn.ServerAndSingleClient, NMode
 -- [NET - SERVER & SINGLE CLIENT]
 function CPlayer:Client_OnDamage(entity,health,armor,attack_type,damage,killerID)    
     if not entity then return end
-
-    if attack_type == AttackTypes.HitGround and damage > 20 then damage = 0 end
     
     Log("*Client_OnDamage: " .. entity .. "\n")
 
@@ -1746,10 +1748,9 @@ function CPlayer:Client_OnDamage(entity,health,armor,attack_type,damage,killerID
 
         player.Health = health
         player.Armor = armor
-
-        if player == Player then  
-                        
-
+        
+        if player == Player then
+        
             if Game.GMode == GModes.SingleGame and attack_type == AttackTypes.AIClose then
                 if not player._procHit then
                     player._procHit = GObjects:Add(TempObjName(),CloneTemplate("TPlayerHit.CProcess")) 
@@ -1775,7 +1776,9 @@ function CPlayer:Client_OnDamage(entity,health,armor,attack_type,damage,killerID
                     player.TickCountDamage = 2*math.pi - player.TickCountDamage
                 end
             end
-           
+
+
+            
     
             if Game.GMode == GModes.SingleGame and (not player._oldSND or not SOUND2D.IsPlaying(player._oldSND)) then
                 if attack_type and attack_type == AttackTypes.AIFar then
@@ -1788,13 +1791,6 @@ function CPlayer:Client_OnDamage(entity,health,armor,attack_type,damage,killerID
                 player._oldSND = PlaySound2D("hero/hero_hurt_"..math.random(1,4),nil,nil,true)
             end
         end
-    end
-
-    if Player and Player.ClientID == killerID and (player == nil or player ~= Player) then
-
-        local hstype = "../NewPKData/hitsound"
-
-        PlaySound2D(hstype,100,0,1)
     end
 
     if (not player or Player ~= player) and attack_type == AttackTypes.Lava then
@@ -1832,13 +1828,10 @@ end
 Network:RegisterMethod("CPlayer.Client_OnDamage", NCallOn.ServerAndAllClients, NMode.ReliableForSingle, "ebbbbb")
 --============================================================================
 function CPlayer:Common_UpdateStats(checkOnly,deadID,killerID,attack_type,score)
-     
+    
     local ds = Game.PlayerStats[deadID]
-    local ks = Game.PlayerStats[killerID]           
-    if ds and MPCfg.GameMode == "Free For All" then
-        if ds == ks then Game._team1Score = Game._team1Score - 1 end
-    end 
-   
+    local ks = Game.PlayerStats[killerID]
+
     -- backup
     local b_ds,b_ks,b_team1Score,b_team2Score        
     if ds then b_ds = {ds.Score, ds.Kills, ds.Deaths} end
@@ -1847,11 +1840,9 @@ function CPlayer:Common_UpdateStats(checkOnly,deadID,killerID,attack_type,score)
     b_team2Score =  Game._team2Score
 
     -- update statystyk w MP
-    if ds then
-        
-                  
-        if ds == ks then attack_type = AttackTypes.Suicide end
-      
+    if ds then    
+    
+        if ds == ks then attack_type = AttackTypes.Suicide end        
         
         local txt = TXT.Multiplayer.PlayerDeathComments[attack_type]
         if txt and table.getn(txt) > 0 then
@@ -1886,16 +1877,16 @@ function CPlayer:Common_UpdateStats(checkOnly,deadID,killerID,attack_type,score)
 		
 		local oldScore = ps.Score
 
-        if ks and ks ~= ds then            
+        if ks and ks ~= ds then
             if MPGameRules[MPCfg.GameMode].Teams and (attack_type == AttackTypes.TeleFrag or MPCfg.TeamDamage) and ks.Team == ds.Team then
                 ks.Score = ks.Score - 1  --  frags
                 ks.Kills = ks.Kills + 1  --  kills
-            else                
-                ks.Score = ks.Score + score  --  frags                                
+            else
+                ks.Score = ks.Score + score  --  frags
                 ks.Kills = ks.Kills + 1      --  kills
             end
         else
-            ds.Score  = ds.Score  - 1                                     
+            ds.Score  = ds.Score  - 1
         end
         
         if MPCfg.GameMode == "Capture The Flag" then -- no scores for frags
@@ -1907,12 +1898,11 @@ function CPlayer:Common_UpdateStats(checkOnly,deadID,killerID,attack_type,score)
             end
         end
 
-        if MPGameRules[MPCfg.GameMode].Teams and ps.Team == 0 then
+        if ps.Team == 0 then
             Game._team1Score = Game._team1Score + ( ps.Score - oldScore )
-        elseif MPGameRules[MPCfg.GameMode].Teams and ps.Team == 1 then
+        else
             Game._team2Score = Game._team2Score + ( ps.Score - oldScore )
         end
-
     end
         
     -- warunki koncowe meczu
@@ -2009,24 +1999,7 @@ end
 
 --============================================================================
 -- [NET - SERVER & ALL CLIENTS]
-function CPlayer:Client_OnDeath(deadID,killerID,attack_type,gib,score,damage)       
-
-	if Player and Player.ClientID == killerID and deadID ~= Player.ClientID then
-        local kstype = "../NewPKData/killsound"
-        PlaySound2D(kstype,100,0,1)
-	end
-
-	if Player and Player.ClientID ~= killerID and deadID == Player.ClientID and attack_type ~= AttackTypes.HitGround and attack_type ~= AttackTypes.OutOfLevel and attack_type ~= AttackTypes.ConsoleKill and attack_type ~= AttackTypes.Lava and attack_type ~= AttackTypes.Explosion and attack_type ~= AttackTypes.Fire then
-            Player.notmyscore = Player.notmyscore + 1
-	end
-
-	if MPCfg.GameMode ~= "Duel" and Player and Player.ClientID ~= killerID and deadID == killerID then
-            Player.notmyscore = Player.notmyscore - 1
-	end
-
-	if MPCfg.GameMode == "Duel" and Player and Player.ClientID ~= killerID and deadID ~= Player.ClientID then
-            Player.notmyscore = Player.notmyscore - 1
-	end
+function CPlayer:Client_OnDeath(deadID,killerID,attack_type,gib,score,damage)
 
     Game:Print("Client_OnDeath")
     
@@ -2179,7 +2152,7 @@ Network:RegisterMethod("CPlayer.WeaponChangeRequest", NCallOn.Server, NMode.Reli
 --============================================================================
 -- [NET - SERVER & SINGLE CLIENTS]
 function CPlayer:WeaponChangeConfirmation(entity,slot)    
-    
+
     local player = EntityToObject[entity]  
     if not player then return end
     local cw = player:GetCurWeapon()    

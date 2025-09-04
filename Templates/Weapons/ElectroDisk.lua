@@ -136,7 +136,7 @@ function ElectroDisk:FindAndDamageEnemy(x,y,z,avoid)
         end
     else
         for i,o in Game.Players do
-            if not o._died and o.Health > 0 and o.OnDamage and o.Pos:Dist(x,y,z) < 7 then
+            if o ~= self.ObjOwner and not o._died and o.Health > 0 and o.OnDamage and o.Pos:Dist(x,y,z) < 5 then
                 table.insert(enemies,o)
             end
         end

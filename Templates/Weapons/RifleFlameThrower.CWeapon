@@ -61,7 +61,7 @@ o.s_MPSubClass = {
     RifleRange = 100,
     RifleBurst = 8,
     ReloadTimeout = 0.33 * 30,
-    RifleDamage = 20,
+    RifleDamage = 10,
 
     FlameRangePoints = { {0,0,12}, {1,1,10}, {1,-1,10}, {-1,1,10}, {-1,-1,10} },
     FlameDamage = 10,

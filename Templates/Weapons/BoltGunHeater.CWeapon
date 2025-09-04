@@ -46,16 +46,16 @@ BoltGunHeater.s_MPSubClass = {
     AltFireTimeout = 30,        
     
     -- BoltStick
-    BoltStickSpeed           = 200,
+    BoltStickSpeed           = 190,
     BoltStickEnemyThrowBack  = 0,
     BoltStickEnemyThrowUp    = 0,
-    BoltStickDamage          = 40,
+    BoltStickDamage          = 20,
     
     -- HeaterBomb
     HeaterBombSpeed             = 30,
-    HeaterBombDamage            = 40,
-    HeaterBombExplosionStrength = 800,
-    HeaterBombExplosionRange    = 6,
+    HeaterBombDamage            = 20,
+    HeaterBombExplosionStrength = 600,
+    HeaterBombExplosionRange    = 4,
 
     -- Combo
     ComboCatchDistance     = 0.7,

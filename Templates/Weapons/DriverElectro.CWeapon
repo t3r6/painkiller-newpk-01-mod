@@ -58,10 +58,10 @@ o.s_MPSubClass = {
     AltFireTimeout    = 2,  -- pociski
     MinBurst       =  3, -- minimalna seria oddanych strzalow
     -- Shuriken
-    ShurikenDamage = 20,
+    ShurikenDamage = 45,
     ShurikenSpeed = 70,
     ShurikenExplodeAfterTime  = 0.5, -- time
-    ShurikenExplosionDamage   = 40,
+    ShurikenExplosionDamage   = 80,
     ShurikenExplosionStrength = 500,
     ShurikenExplosionRange    =  3,
     -- Electro
@@ -71,11 +71,11 @@ o.s_MPSubClass = {
     ElectroCurveMode         = 0, -- 0 - NaturalCubicSpline, 1 - Bezier
     ElectroAutoLockTolerance = 0.98, -- min dot product
     -- ElectroDisk
-    ElectroDiskCost              = 50,
-    ElectroDiskDamage            = 4, -- * 30 per secends
+    ElectroDiskCost              = 250,
+    ElectroDiskDamage            = 5, -- * 30 per secends
     ElectroDiskLifeTime          = 2,
-    ElectroDiskPinnedLifeTime    = 4,
-    ElectroDiskExplosionDamage   = 10,
+    ElectroDiskPinnedLifeTime    = 4.5,
+    ElectroDiskExplosionDamage   = 5,
     ElectroDiskExplosionStrength = 60,
     ElectroDiskExplosionRange    = 4,
     -- odrzucanie:

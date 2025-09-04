@@ -523,7 +523,7 @@ function PainMenu:AddItem( i, o )
 			o.visible = { TXT.Menu.FreeForAll, TXT.Menu.TheLightBearer }
 		elseif itemName == "ModelSelect" then
 			o.values = { 1, 2, 3, 4 }
-			o.visible = { TXT.Menu.Model1, TXT.Menu.Model2, TXT.Menu.Model3, TXT.Menu.Model4, TXT.Menu.Model7, TXT.Menu.Model5, TXT.Menu.Model6 }
+			o.visible = { TXT.Menu.Model1, TXT.Menu.Model2, TXT.Menu.Model3, TXT.Menu.Model4 }
 		end
 	end
 	
@@ -536,14 +536,14 @@ function PainMenu:AddItem( i, o )
 	if itemName == "ModelSelect" and not IsMPDemo() then
 		o.currValue = Cfg.PlayerModel
 		if not Game.BonusMPModel and not Game.BonusMPModel2 then
-			o.values = { 1, 2, 3, 4, 5, 6, 7 }
-			o.visible = { TXT.Menu.Model1, TXT.Menu.Model2, TXT.Menu.Model3, TXT.Menu.Model4, TXT.Menu.Model7, TXT.Menu.Model5, TXT.Menu.Model6 }
+			o.values = { 1, 2, 3, 4, 5 }
+			o.visible = { TXT.Menu.Model1, TXT.Menu.Model2, TXT.Menu.Model3, TXT.Menu.Model4, TXT.Menu.Model7 }
 		elseif Game.BonusMPModel and not Game.BonusMPModel2 then
-			o.values = { 1, 2, 3, 4, 5, 6, 7 }
-			o.visible = { TXT.Menu.Model1, TXT.Menu.Model2, TXT.Menu.Model3, TXT.Menu.Model4, TXT.Menu.Model7, TXT.Menu.Model5, TXT.Menu.Model6 }
+			o.values = { 1, 2, 3, 4, 5, 6 }
+			o.visible = { TXT.Menu.Model1, TXT.Menu.Model2, TXT.Menu.Model3, TXT.Menu.Model4, TXT.Menu.Model7, TXT.Menu.Model5 }
 		elseif not Game.BonusMPModel and Game.BonusMPModel2 then
-			o.values = { 1, 2, 3, 4, 5, 6, 7 }
-			o.visible = { TXT.Menu.Model1, TXT.Menu.Model2, TXT.Menu.Model3, TXT.Menu.Model4, TXT.Menu.Model7, TXT.Menu.Model5, TXT.Menu.Model6 }
+			o.values = { 1, 2, 3, 4, 5, 7 }
+			o.visible = { TXT.Menu.Model1, TXT.Menu.Model2, TXT.Menu.Model3, TXT.Menu.Model4, TXT.Menu.Model7, TXT.Menu.Model6 }
 		else
 			o.values = { 1, 2, 3, 4, 5, 6, 7 }
 			o.visible = { TXT.Menu.Model1, TXT.Menu.Model2, TXT.Menu.Model3, TXT.Menu.Model4, TXT.Menu.Model7, TXT.Menu.Model5, TXT.Menu.Model6 }

@@ -5,7 +5,7 @@ o.SlotIndex = 3
 o.RespawnTime = Cfg.WeaponRespawnTime
 o.Ammo = 
 {
-    Stakes = 10,
+    Stakes = 15,
     Grenades = 0
 }
 

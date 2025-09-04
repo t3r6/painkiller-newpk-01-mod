@@ -53,11 +53,11 @@ StakeGunGL.s_MPSubClass = {
 
     -- Stake
     StakeSpeed = 70,
-    BurnStakeAfterTime = 0,
+    BurnStakeAfterTime = 0.35,
     EnemyThrowBack = 2000,
     EnemyThrowUp   = 0,
-    StakeDamage = 165,
-    BurningStakeDamage = 165,
+    StakeDamage = 200,
+    BurningStakeDamage = 250,
 
     -- Grenade
     GrenadeDamage   = 110, -- granaty
@@ -73,8 +73,8 @@ StakeGunGL.s_MPSubClass = {
     -- Combo
     ComboCatchDistance     = 0.9,
     ComboExplosionDamage   = 200,
-    ComboExplosionRange    = 8,
-    ComboExplosionStrength = 5000,
+    ComboExplosionRange    = 7,
+    ComboExplosionStrength = 4000,
 
     Animations = 
     {   
